@@ -57,7 +57,8 @@ class TestAssociationAvisCours {
         assertThat(avisDB.getId()).isNotBlank();
 
         // Vérifier que le Cours est complet
-        assertThat(avisDB.getCours().getId()).isNotNull();
+       // assertThat(avisDB.getCours().getId()).isNotNull();
+        assertThat(avisDB.getCours().getReference()).isNotNull();
         assertThat(avisDB.getCours()).isEqualTo(coursDB);
 
       // log.info(avisDB.toString());

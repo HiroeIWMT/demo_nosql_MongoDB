@@ -1,9 +1,6 @@
 package fr.eni.demo.bo.clefcomposite;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -13,10 +10,15 @@ import org.springframework.data.mongodb.core.mapping.Field;
 @NoArgsConstructor
 @Builder
 
+@EqualsAndHashCode(of={"reference", "filiere"})
+@ToString
 @Document(collection = "computer_course")
 public class Cours {
     @Id
-    private CoursId id;
+    private String reference;
+
+    @Field(name="computer_science_course")
+    private String filiere;
 
     @Field(name="title")
     private String titre;

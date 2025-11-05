@@ -50,28 +50,23 @@ class TestRequetes {
         listeFormateurs.forEach(formateur -> formateurRepository.save(formateur));
 
         // Création de Cours
+        // Création de Cours
         final List<Cours> listeCours = new ArrayList<>();
         listeCours.add(Cours
                 .builder()
-                .id(CoursId
-                        .builder()
-                        .reference("M030")
-                        .filiere("Développement")
-                        .build())
+                .reference("M030")
+                .filiere("Développement")
                 .titre("Web Client")
                 .duree(5)
                 .build());
         listeCours.add(Cours
                 .builder()
-                .id(CoursId
-                        .builder()
-                        .reference("M070")
-                        .filiere("Développement")
-                        .build())
+                .reference("M070")
+                .filiere("Développement")
                 .titre("POO")
                 .duree(10)
                 .build());
-        // Enregistrement en base
+// Enregistrement en base
         listeCours.forEach(cours -> coursRepository.save(cours));
     }
 
@@ -159,7 +154,9 @@ class TestRequetes {
                 .promotion("CDA12341")
                 .build();
 
-        List<Avis> listeAvis = avisRepository.findByStagiaire(stagiaire);
+       //List<Avis> listeAvis = avisRepository.findByStagiaire(stagiaire);
+       List<Avis> listeAvis = avisRepository.findByStagiaireImmatriculation(stagiaire.getImmatriculation());
+
         assertThat(listeAvis).isNotNull();
         assertThat(listeAvis).isNotEmpty();
         assertThat(listeAvis.size()).isGreaterThan(1);
@@ -176,7 +173,8 @@ class TestRequetes {
                 .prenom("Philippe")
                 .build();
 
-        List<Avis> listeAvis = avisRepository.findByFormateur(philippe);
+        //List<Avis> listeAvis = avisRepository.findByFormateur(philippe);
+        List<Avis> listeAvis = avisRepository.findByFormateurEmail(philippe.getEmail());
         assertThat(listeAvis).isNotNull();
         assertThat(listeAvis).isNotEmpty();
         assertThat(listeAvis.size()).isGreaterThan(1);
@@ -197,7 +195,8 @@ class TestRequetes {
                 .duree(10)
                 .build();
 
-        List<Avis> listeAvis = avisRepository.findByCours(cours);
+        //List<Avis> listeAvis = avisRepository.findByCours(cours);
+        List<Avis> listeAvis = avisRepository.findByCoursReference(cours.getReference());
         assertThat(listeAvis).isNotNull();
         assertThat(listeAvis).isNotEmpty();
         assertThat(listeAvis.size()).isGreaterThan(1);

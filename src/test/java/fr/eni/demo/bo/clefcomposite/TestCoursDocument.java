@@ -21,14 +21,17 @@ class TestCoursDocument {
     @Test
     void test_save_cours() {
         CoursId coursId = CoursId//clef une autre class
-                .builder()
-                .reference("M360")
-                .filiere("Développement")
-                .build();
+        String coursId = "M360";
+                //.builder()
+                //.reference("M360")
+                //.filiere("Développement")
+                //.build();
 
         Cours cours = Cours
                 .builder()
-                .id(coursId)
+                //.id(coursId)
+                .reference(courdId)
+                .filiere("Dévéloppemnt")
                 .titre("Java Frameworks - API Web")
                 .duree(10)
                 .build();
